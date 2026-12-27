@@ -1,0 +1,681 @@
+[
+  {
+    "name": "lr_none",
+    "dataset": "ulb",
+    "algorithm": "logistic_regression",
+    "status": "baseline",
+    "description": "Логистическая регрессия без балансировки классов",
+    "params": {
+      "max_iter": 2000,
+      "scaler": "RobustScaler"
+    },
+    "metrics": {
+      "validation": {
+        "pr_auc": 0.5227,
+        "roc_auc": 0.9541,
+        "recall_at_p90": 0.2105,
+        "recall_at_p50": 0.6491
+      },
+      "test": {
+        "pr_auc": 0.6608,
+        "roc_auc": 0.9644,
+        "recall_at_p90": 0.4595,
+        "recall_at_p50": 0.7838
+      },
+      "test_pr_auc_ci": {
+        "low": 0.5441,
+        "high": 0.7645
+      }
+    },
+    "source_notebook": "Zagirov_model.ipynb"
+  },
+  {
+    "name": "lr_balanced",
+    "dataset": "ulb",
+    "algorithm": "logistic_regression",
+    "status": "candidate",
+    "description": "Логистическая регрессия с весами классов",
+    "params": {
+      "max_iter": 2000,
+      "scaler": "RobustScaler",
+      "class_weight": "balanced"
+    },
+    "metrics": {
+      "validation": {
+        "pr_auc": 0.7632,
+        "roc_auc": 0.9715,
+        "recall_at_p90": 0.6667,
+        "recall_at_p50": 0.7719
+      },
+      "test": {
+        "pr_auc": 0.7443,
+        "roc_auc": 0.9829,
+        "recall_at_p90": 0.6757,
+        "recall_at_p50": 0.7973
+      },
+      "test_pr_auc_ci": {
+        "low": 0.6315,
+        "high": 0.8498
+      }
+    },
+    "source_notebook": "Zagirov_model.ipynb"
+  },
+  {
+    "name": "lr_under_1to10",
+    "dataset": "ulb",
+    "algorithm": "logistic_regression",
+    "status": "candidate",
+    "description": "Логистическая регрессия с undersampling 1:10",
+    "params": {
+      "max_iter": 2000,
+      "scaler": "RobustScaler",
+      "sampler": "RandomUnderSampler",
+      "sampling_strategy": 0.1,
+      "random_state": 42
+    },
+    "metrics": {
+      "validation": {
+        "pr_auc": 0.4087,
+        "roc_auc": 0.9696,
+        "recall_at_p90": 0.0,
+        "recall_at_p50": 0.2982
+      },
+      "test": null,
+      "test_pr_auc_ci": null
+    },
+    "source_notebook": "Zagirov_model.ipynb"
+  },
+  {
+    "name": "lr_smote_1to10",
+    "dataset": "ulb",
+    "algorithm": "logistic_regression",
+    "status": "candidate",
+    "description": "Логистическая регрессия со SMOTE 1:10",
+    "params": {
+      "max_iter": 2000,
+      "scaler": "RobustScaler",
+      "sampler": "SMOTE",
+      "sampling_strategy": 0.1,
+      "random_state": 42
+    },
+    "metrics": {
+      "validation": {
+        "pr_auc": 0.7074,
+        "roc_auc": 0.9636,
+        "recall_at_p90": 0.4561,
+        "recall_at_p50": 0.7719
+      },
+      "test": null,
+      "test_pr_auc_ci": null
+    },
+    "source_notebook": "Zagirov_model.ipynb"
+  },
+  {
+    "name": "xgb_spw_1",
+    "dataset": "ulb",
+    "algorithm": "xgboost",
+    "status": "candidate",
+    "description": "XGBoost без весов классов",
+    "params": {
+      "n_estimators": 2000,
+      "learning_rate": 0.1,
+      "max_depth": 4,
+      "early_stopping_rounds": 100,
+      "random_state": 42,
+      "best_iteration": 777,
+      "scale_pos_weight": 1.0
+    },
+    "metrics": {
+      "validation": {
+        "pr_auc": 0.783,
+        "roc_auc": 0.9835,
+        "recall_at_p90": 0.7018,
+        "recall_at_p50": 0.7895
+      },
+      "test": {
+        "pr_auc": 0.7414,
+        "roc_auc": 0.9716,
+        "recall_at_p90": 0.6622,
+        "recall_at_p50": 0.7973
+      },
+      "test_pr_auc_ci": {
+        "low": 0.6474,
+        "high": 0.8388
+      }
+    },
+    "source_notebook": "Zagirov_model.ipynb"
+  },
+  {
+    "name": "xgb_spw_sqrt",
+    "dataset": "ulb",
+    "algorithm": "xgboost",
+    "status": "candidate",
+    "description": "XGBoost с весом, равным корню из соотношения классов",
+    "params": {
+      "n_estimators": 2000,
+      "learning_rate": 0.1,
+      "max_depth": 4,
+      "early_stopping_rounds": 100,
+      "random_state": 42,
+      "best_iteration": 568,
+      "scale_pos_weight": 22.2882
+    },
+    "metrics": {
+      "validation": {
+        "pr_auc": 0.7864,
+        "roc_auc": 0.9764,
+        "recall_at_p90": 0.7544,
+        "recall_at_p50": 0.7719
+      },
+      "test": null,
+      "test_pr_auc_ci": null
+    },
+    "source_notebook": "Zagirov_model.ipynb"
+  },
+  {
+    "name": "xgb_spw_full",
+    "dataset": "ulb",
+    "algorithm": "xgboost",
+    "status": "selected",
+    "description": "XGBoost с весом, равным соотношению классов. Выбран для сервиса",
+    "params": {
+      "n_estimators": 2000,
+      "learning_rate": 0.1,
+      "max_depth": 4,
+      "early_stopping_rounds": 100,
+      "random_state": 42,
+      "best_iteration": 420,
+      "scale_pos_weight": 496.7661,
+      "review_threshold": 7.238351099658757e-05,
+      "block_threshold": 0.9852011799812317
+    },
+    "metrics": {
+      "validation": {
+        "pr_auc": 0.7884,
+        "roc_auc": 0.98,
+        "recall_at_p90": 0.7193,
+        "recall_at_p50": 0.7895
+      },
+      "test": {
+        "pr_auc": 0.7921,
+        "roc_auc": 0.9783,
+        "recall_at_p90": 0.7432,
+        "recall_at_p50": 0.7973
+      },
+      "test_pr_auc_ci": {
+        "low": 0.7008,
+        "high": 0.8703
+      }
+    },
+    "source_notebook": "Zagirov_model.ipynb"
+  },
+  {
+    "name": "xgb_under_1to10",
+    "dataset": "ulb",
+    "algorithm": "xgboost",
+    "status": "candidate",
+    "description": "XGBoost с undersampling 1:10",
+    "params": {
+      "n_estimators": 2000,
+      "learning_rate": 0.1,
+      "max_depth": 4,
+      "early_stopping_rounds": 100,
+      "random_state": 42,
+      "best_iteration": 44,
+      "scale_pos_weight": 1.0,
+      "sampler": "RandomUnderSampler",
+      "sampling_strategy": 0.1
+    },
+    "metrics": {
+      "validation": {
+        "pr_auc": 0.7565,
+        "roc_auc": 0.9731,
+        "recall_at_p90": 0.6667,
+        "recall_at_p50": 0.7895
+      },
+      "test": null,
+      "test_pr_auc_ci": null
+    },
+    "source_notebook": "Zagirov_model.ipynb"
+  },
+  {
+    "name": "xgb_smote_1to10",
+    "dataset": "ulb",
+    "algorithm": "xgboost",
+    "status": "candidate",
+    "description": "XGBoost со SMOTE 1:10",
+    "params": {
+      "n_estimators": 2000,
+      "learning_rate": 0.1,
+      "max_depth": 4,
+      "early_stopping_rounds": 100,
+      "random_state": 42,
+      "best_iteration": 522,
+      "scale_pos_weight": 1.0,
+      "sampler": "SMOTE",
+      "sampling_strategy": 0.1
+    },
+    "metrics": {
+      "validation": {
+        "pr_auc": 0.7881,
+        "roc_auc": 0.9675,
+        "recall_at_p90": 0.7719,
+        "recall_at_p50": 0.7895
+      },
+      "test": {
+        "pr_auc": 0.7656,
+        "roc_auc": 0.9603,
+        "recall_at_p90": 0.6757,
+        "recall_at_p50": 0.7703
+      },
+      "test_pr_auc_ci": {
+        "low": 0.6731,
+        "high": 0.853
+      }
+    },
+    "source_notebook": "Zagirov_model.ipynb"
+  },
+  {
+    "name": "xgb_spw_1_iso",
+    "dataset": "ulb",
+    "algorithm": "xgboost",
+    "status": "candidate",
+    "description": "XGBoost со скором Isolation Forest в качестве признака",
+    "params": {
+      "n_estimators": 2000,
+      "learning_rate": 0.1,
+      "max_depth": 4,
+      "early_stopping_rounds": 100,
+      "random_state": 42,
+      "best_iteration": 556,
+      "scale_pos_weight": 1.0,
+      "uses_iso_feature": true
+    },
+    "metrics": {
+      "validation": {
+        "pr_auc": 0.786,
+        "roc_auc": 0.9843,
+        "recall_at_p90": 0.7018,
+        "recall_at_p50": 0.7895
+      },
+      "test": {
+        "pr_auc": 0.7336,
+        "roc_auc": 0.9727,
+        "recall_at_p90": 0.6622,
+        "recall_at_p50": 0.7703
+      },
+      "test_pr_auc_ci": {
+        "low": 0.6356,
+        "high": 0.8332
+      }
+    },
+    "source_notebook": "Zagirov_model.ipynb"
+  },
+  {
+    "name": "isolation_forest",
+    "dataset": "ulb",
+    "algorithm": "isolation_forest",
+    "status": "baseline",
+    "description": "Поиск аномалий без меток",
+    "params": {
+      "n_estimators": 200,
+      "random_state": 42
+    },
+    "metrics": {
+      "validation": {
+        "pr_auc": 0.0217,
+        "roc_auc": 0.9366,
+        "recall_at_p90": 0.0,
+        "recall_at_p50": 0.0
+      },
+      "test": {
+        "pr_auc": 0.0383,
+        "roc_auc": 0.9449,
+        "recall_at_p90": 0.0,
+        "recall_at_p50": 0.0
+      },
+      "test_pr_auc_ci": {
+        "low": 0.0291,
+        "high": 0.0513
+      }
+    },
+    "source_notebook": "Zagirov_model.ipynb"
+  },
+  {
+    "name": "rule_night_big_amt",
+    "dataset": "sparkov",
+    "algorithm": "rule",
+    "status": "baseline",
+    "description": "Правило: ночь и сумма выше 99-го перцентиля категории",
+    "params": {},
+    "metrics": {
+      "validation": {
+        "pr_auc": 0.2688,
+        "roc_auc": 0.7394,
+        "recall_at_p90": 0.0,
+        "recall_at_p50": 0.481
+      },
+      "test": {
+        "pr_auc": 0.2175,
+        "roc_auc": 0.7424,
+        "recall_at_p90": 0.0,
+        "recall_at_p50": 0.0
+      },
+      "test_pr_auc_ci": null
+    },
+    "source_notebook": "Perov_model.ipynb"
+  },
+  {
+    "name": "logreg",
+    "dataset": "sparkov",
+    "algorithm": "logistic_regression",
+    "status": "baseline",
+    "description": "Логистическая регрессия с весами классов",
+    "params": {
+      "max_iter": 2000,
+      "scaler": "StandardScaler",
+      "class_weight": "balanced"
+    },
+    "metrics": {
+      "validation": {
+        "pr_auc": 0.4907,
+        "roc_auc": 0.9772,
+        "recall_at_p90": 0.0,
+        "recall_at_p50": 0.649
+      },
+      "test": {
+        "pr_auc": 0.3903,
+        "roc_auc": 0.9704,
+        "recall_at_p90": 0.0,
+        "recall_at_p50": 0.558
+      },
+      "test_pr_auc_ci": {
+        "low": 0.3726,
+        "high": 0.4117
+      }
+    },
+    "source_notebook": "Perov_model.ipynb"
+  },
+  {
+    "name": "isolation_forest",
+    "dataset": "sparkov",
+    "algorithm": "isolation_forest",
+    "status": "baseline",
+    "description": "Поиск аномалий без меток",
+    "params": {
+      "n_estimators": 200,
+      "max_samples": 4096,
+      "random_state": 42
+    },
+    "metrics": {
+      "validation": {
+        "pr_auc": 0.3082,
+        "roc_auc": 0.9561,
+        "recall_at_p90": 0.0,
+        "recall_at_p50": 0.257
+      },
+      "test": {
+        "pr_auc": 0.1483,
+        "roc_auc": 0.9432,
+        "recall_at_p90": 0.0,
+        "recall_at_p50": 0.0
+      },
+      "test_pr_auc_ci": {
+        "low": 0.1387,
+        "high": 0.1594
+      }
+    },
+    "source_notebook": "Perov_model.ipynb"
+  },
+  {
+    "name": "xgb",
+    "dataset": "sparkov",
+    "algorithm": "xgboost",
+    "status": "selected",
+    "description": "XGBoost на признаках истории карты. Выбран для сервиса",
+    "params": {
+      "n_estimators": 2000,
+      "learning_rate": 0.1,
+      "max_depth": 6,
+      "early_stopping_rounds": 100,
+      "random_state": 42,
+      "scale_pos_weight": 13.1427,
+      "best_iteration": 407,
+      "review_threshold": 0.1290123015642166,
+      "block_threshold": 0.1290123015642166
+    },
+    "metrics": {
+      "validation": {
+        "pr_auc": 0.9853,
+        "roc_auc": 0.9997,
+        "recall_at_p90": 0.9676,
+        "recall_at_p50": 0.9919
+      },
+      "test": {
+        "pr_auc": 0.9748,
+        "roc_auc": 0.9993,
+        "recall_at_p90": 0.9478,
+        "recall_at_p50": 0.9832
+      },
+      "test_pr_auc_ci": {
+        "low": 0.9693,
+        "high": 0.979
+      }
+    },
+    "source_notebook": "Perov_model.ipynb"
+  },
+  {
+    "name": "xgb_spw_1",
+    "dataset": "sparkov",
+    "algorithm": "xgboost",
+    "status": "candidate",
+    "description": "XGBoost без весов классов",
+    "params": {
+      "n_estimators": 2000,
+      "learning_rate": 0.1,
+      "max_depth": 6,
+      "early_stopping_rounds": 100,
+      "random_state": 42,
+      "scale_pos_weight": 1.0,
+      "best_iteration": 1165
+    },
+    "metrics": {
+      "validation": {
+        "pr_auc": 0.9842,
+        "roc_auc": 0.9997,
+        "recall_at_p90": 0.9633,
+        "recall_at_p50": 0.9919
+      },
+      "test": null,
+      "test_pr_auc_ci": null
+    },
+    "source_notebook": "Perov_model.ipynb"
+  },
+  {
+    "name": "isFlaggedFraud",
+    "dataset": "paysim",
+    "algorithm": "rule",
+    "status": "baseline",
+    "description": "Правило isFlaggedFraud из исходных данных",
+    "params": {},
+    "metrics": {
+      "validation": {
+        "pr_auc": 0.0014,
+        "roc_auc": 0.5,
+        "recall_at_p90": 0.0,
+        "recall_at_p50": 0.0
+      },
+      "test": {
+        "pr_auc": 0.0107,
+        "roc_auc": 0.5015,
+        "recall_at_p90": 0.0031,
+        "recall_at_p50": 0.0031
+      },
+      "test_pr_auc_ci": null
+    },
+    "source_notebook": "Belkovetz_model.ipynb"
+  },
+  {
+    "name": "logreg",
+    "dataset": "paysim",
+    "algorithm": "logistic_regression",
+    "status": "baseline",
+    "description": "Логистическая регрессия с весами классов",
+    "params": {
+      "max_iter": 2000,
+      "scaler": "StandardScaler",
+      "class_weight": "balanced"
+    },
+    "metrics": {
+      "validation": {
+        "pr_auc": 0.2721,
+        "roc_auc": 0.9729,
+        "recall_at_p90": 0.0354,
+        "recall_at_p50": 0.2218
+      },
+      "test": {
+        "pr_auc": 0.468,
+        "roc_auc": 0.9688,
+        "recall_at_p90": 0.1609,
+        "recall_at_p50": 0.4512
+      },
+      "test_pr_auc_ci": {
+        "low": 0.4529,
+        "high": 0.4812
+      }
+    },
+    "source_notebook": "Belkovetz_model.ipynb"
+  },
+  {
+    "name": "isolation_forest",
+    "dataset": "paysim",
+    "algorithm": "isolation_forest",
+    "status": "baseline",
+    "description": "Поиск аномалий без меток",
+    "params": {
+      "n_estimators": 200,
+      "max_samples": 4096,
+      "random_state": 42
+    },
+    "metrics": {
+      "validation": {
+        "pr_auc": 0.2089,
+        "roc_auc": 0.9141,
+        "recall_at_p90": 0.042,
+        "recall_at_p50": 0.2034
+      },
+      "test": {
+        "pr_auc": 0.3599,
+        "roc_auc": 0.911,
+        "recall_at_p90": 0.1346,
+        "recall_at_p50": 0.2994
+      },
+      "test_pr_auc_ci": {
+        "low": 0.3459,
+        "high": 0.3737
+      }
+    },
+    "source_notebook": "Belkovetz_model.ipynb"
+  },
+  {
+    "name": "xgb_real",
+    "dataset": "paysim",
+    "algorithm": "xgboost",
+    "status": "selected",
+    "description": "XGBoost на признаках, известных в момент авторизации. Выбран для сервиса",
+    "params": {
+      "n_estimators": 2000,
+      "learning_rate": 0.1,
+      "max_depth": 6,
+      "early_stopping_rounds": 100,
+      "random_state": 42,
+      "scale_pos_weight": 1.0,
+      "best_iteration": 481,
+      "feature_set": "realistic",
+      "review_threshold": 0.31953421235084534,
+      "block_threshold": 0.4105631411075592
+    },
+    "metrics": {
+      "validation": {
+        "pr_auc": 0.8768,
+        "roc_auc": 0.9993,
+        "recall_at_p90": 0.7782,
+        "recall_at_p50": 0.899
+      },
+      "test": {
+        "pr_auc": 0.941,
+        "roc_auc": 0.9988,
+        "recall_at_p90": 0.856,
+        "recall_at_p50": 0.9683
+      },
+      "test_pr_auc_ci": {
+        "low": 0.9363,
+        "high": 0.9457
+      }
+    },
+    "source_notebook": "Belkovetz_model.ipynb"
+  },
+  {
+    "name": "xgb_real_spw_sqrt",
+    "dataset": "paysim",
+    "algorithm": "xgboost",
+    "status": "candidate",
+    "description": "XGBoost с весом, равным корню из соотношения классов",
+    "params": {
+      "n_estimators": 2000,
+      "learning_rate": 0.1,
+      "max_depth": 6,
+      "early_stopping_rounds": 100,
+      "random_state": 42,
+      "scale_pos_weight": 22.8677,
+      "best_iteration": 440,
+      "feature_set": "realistic"
+    },
+    "metrics": {
+      "validation": {
+        "pr_auc": 0.8764,
+        "roc_auc": 0.9992,
+        "recall_at_p90": 0.7992,
+        "recall_at_p50": 0.8924
+      },
+      "test": null,
+      "test_pr_auc_ci": null
+    },
+    "source_notebook": "Belkovetz_model.ipynb"
+  },
+  {
+    "name": "xgb_full",
+    "dataset": "paysim",
+    "algorithm": "xgboost",
+    "status": "rejected",
+    "description": "XGBoost с балансами после операции. Отклонён из-за утечки данных",
+    "params": {
+      "n_estimators": 2000,
+      "learning_rate": 0.1,
+      "max_depth": 6,
+      "early_stopping_rounds": 100,
+      "random_state": 42,
+      "scale_pos_weight": 1.0,
+      "feature_set": "full"
+    },
+    "metrics": {
+      "validation": {
+        "pr_auc": 1.0,
+        "roc_auc": 1.0,
+        "recall_at_p90": 1.0,
+        "recall_at_p50": 1.0
+      },
+      "test": {
+        "pr_auc": 1.0,
+        "roc_auc": 1.0,
+        "recall_at_p90": 1.0,
+        "recall_at_p50": 1.0
+      },
+      "test_pr_auc_ci": {
+        "low": 1.0,
+        "high": 1.0
+      }
+    },
+    "source_notebook": "Belkovetz_model.ipynb"
+  }
+]
